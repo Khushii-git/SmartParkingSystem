@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #f8f7ff;
+    color: #1e1b4b;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .dark body {
+    background-color: #030712;
+    color: #f1f5f9;
+  }
+
+  /* Headings always visible */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    color: #ffffff;
+  }
+
+  .dark p {
+    color: #cbd5e1;
+  }
+
+  /* Dark mode form inputs */
+  .dark input, .dark select, .dark textarea {
+    background-color: #1e293b;
+    color: #f1f5f9;
+    border-color: #334155;
+  }
+  .dark input::placeholder, .dark textarea::placeholder {
+    color: #64748b;
+  }
+
+  /* Dark table */
+  .dark thead { background-color: #111827; }
+  .dark tbody tr { border-color: #1f2937; }
+  .dark tbody tr:hover { background-color: #1f2937; }
+  .dark td, .dark th { color: #e5e7eb; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #c4b5fd; border-radius: 99px; }
+  .dark ::-webkit-scrollbar-thumb { background: #4c1d95; }
+}
+
+@layer utilities {
+  /* Pastel card helper */
+  .card {
+    @apply bg-white dark:bg-gray-800 rounded-2xl border border-slate-100 dark:border-gray-700 shadow-sm;
+  }
+
+  /* Pastel gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent;
+  }
+
+  /* Shimmer animation for skeletons */
+  .shimmer {
+    background: linear-gradient(90deg, #f0eeff 25%, #e8e0ff 50%, #f0eeff 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}

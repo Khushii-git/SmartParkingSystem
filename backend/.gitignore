@@ -1,0 +1,16 @@
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/
+mvnw
+mvnw.cmd
+backend_log.txt
+build_output.txt
+application.log
+application.txt
+application_utf8.log
+error.log
+hash.txt
+final_log.txt
